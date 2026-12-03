@@ -1,0 +1,22 @@
+# Developer Hub からの workflow_dispatch と、main への push で起動する確認用 workflow。
+name: Verify dispatch from Developer Hub
+
+on:
+#  workflow_dispatch:
+#    inputs:
+#      message:
+#        description: Message shown in the job log
+#        required: true
+#        default: hello from developer hub
+  push:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show message
+        env:
+          MESSAGE: ${{ github.event.inputs.message || github.event.head_commit.message }}
+        run: echo "message=${MESSAGE}"
